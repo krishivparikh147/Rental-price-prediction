@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prediction Result - Rental Price Predictor</title>
+  {% load static %}
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-..."
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body.result-body {
+      background: linear-gradient(135deg, #d1d8e0, #74b9ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-container {
+      background: #ffffff;
+      padding: 40px 35px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      max-width: 550px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .result-container h1 {
+      font-size: 26px;
+      color: #2d3436;
+      margin-bottom: 25px;
+    }
+
+    .result-container h1 i {
+      color: #0984e3;
+      margin-right: 10px;
+    }
+
+    .prediction-box {
+      padding: 20px;
+      background: #f1f2f6;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .prediction-box p {
+      font-size: 18px;
+      color: #2d3436;
+      margin-bottom: 10px;
+    }
+
+    .prediction-box h2 {
+      font-size: 24px;
+      color: #0984e3;
+    }
+
+    .arrowme {
+      text-decoration: none;
+      display: inline-block;
+      margin: 10px;
+    }
+
+    .btn-back, .btn-logout {
+      padding: 12px 20px;
+      background-color: #0984e3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-back:hover, .btn-logout:hover {
+      background-color: #0652dd;
+    }
+
+    .btn-back i, .btn-logout i {
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body class="result-body">
+  <div class="result-container">
+    <h1><i class="fas fa-chart-line"></i> Rental Price Prediction Result</h1>
+
+    <!-- Prediction Output -->
+    <div class="prediction-box">
+      <p><i class="fas fa-coins"></i> The estimated rental price for your property is:</p>
+      <h2>{{ price }} INR</h2>
+    </div>
+
+    <!-- Action Buttons -->
+    <a class="arrowme" href="{% url 'predict' %}">
+      <button class="btn-back"><i class="fas fa-undo-alt"></i> Predict Another</button>
+    </a>
+
+    <a class="arrowme" href="{% url 'logout' %}">
+      <button class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </a>
+  </div>
+</body>
+</html>
